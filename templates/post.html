@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a New Request - Help the Sisters</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('index') }}">&larr; Back to all requests</a>
+        <h1>Post a New Help Request</h1>
+        <form method="POST">
+            <label for="title">Title *</label>
+            <input type="text" name="title" id="title" required>
+
+            <label for="description">Description *</label>
+            <textarea name="description" id="description" rows="5" required></textarea>
+
+            <label for="category">Category *</label>
+            <select name="category" id="category" required>
+                <option value="">-- Select --</option>
+                <option value="Transport">Transport</option>
+                <option value="Teaching">Teaching</option>
+                <option value="Errands">Errands</option>
+                <option value="Companionship">Companionship</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="location">Location *</label>
+            <input type="text" name="location" id="location" placeholder="e.g., Kampala" required>
+
+            <label for="contact_info">Contact info (optional)</label>
+            <input type="text" name="contact_info" id="contact_info" placeholder="Phone or email">
+
+            <button type="submit" class="btn">Post Request</button>
+        </form>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash">
+                {% for m in messages %}
+                    <li>{{ m }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
+<!-- hmm -->

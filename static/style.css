@@ -1,0 +1,294 @@
+/* Etsy-cute pastel theme */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fdf6f0;
+    color: #3d3d3d;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #b14d6a;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background: #b14d6a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #9a3f5a;
+}
+
+.btn-secondary {
+    background: #6b8e8e;
+}
+
+.btn-secondary:hover {
+    background: #557373;
+}
+
+.search-form {
+    display: flex;
+    gap: 5px;
+}
+
+.search-form input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.search-form button {
+    padding: 8px 16px;
+    background: #b14d6a;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    justify-content: center;
+}
+
+.filters a {
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: #e8d5d5;
+    color: #5a3e3e;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.filters a.active {
+    background: #b14d6a;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.category-badge {
+    background: #f4d7d7;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    color: #9a3f5a;
+}
+
+.location {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.card h2 a {
+    color: #3d3d3d;
+    text-decoration: none;
+}
+
+.card h2 a:hover {
+    color: #b14d6a;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #999;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.no-items {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #999;
+    padding: 40px;
+}
+
+/* Detail page */
+.detail {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.detail .meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.status {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.fulfilled {
+    background: #d4edda;
+}
+
+.detail h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #3d3d3d;
+}
+
+.detail .description {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.info p {
+    margin-bottom: 8px;
+}
+
+.actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.already {
+    color: #6b8e8e;
+    font-style: italic;
+}
+
+.fulfilled-msg {
+    background: #d4edda;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #155724;
+}
+
+.flash {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.flash li {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+/* Forms */
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #5a3e3e;
+}
+
+form input, form textarea, form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+a {
+    color: #b14d6a;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    nav {
+        flex-direction: column;
+    }
+}
