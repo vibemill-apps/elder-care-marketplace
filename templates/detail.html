@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ item.title }} - Help the Sisters</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('index') }}">&larr; Back to all requests</a>
+        <article class="detail">
+            <div class="meta">
+                <span class="category-badge">{{ item.category }}</span>
+                <span class="location">📍 {{ item.location }}</span>
+                <span class="status {% if item.status == 'fulfilled' %}fulfilled{% endif %}">
+                    {{ item.status }}
+                </span>
+            </div>
+            <h1>{{ item.title }}</h1>
+            <p class="description">{{ item.description }}</p>
+            <div class="info">
+                <p><strong>Posted by:</strong> {{ item.posted_by }}</p>
+                <p><strong>Contact:</strong> {{ item.contact_info or 'Not provided' }}</p>
+                <p><strong>Interested helpers:</strong> {{ item.interests|length }}</p>
+            </div>
+            <div class="actions">
+                {% if item.status == 'available' %}
+                    {% if not user_interested %}
+                        <form method="POST" action="{{ url_for('express_interest', item_id=item.id) }}">
+                            <button type="submit" class="btn">🙋 I'm interested in helping</button>
+                        </form>
+                    {% else %}
+                        <p class="already">You already expressed interest.</p>
+                    {% endif %}
+                    {% if item.posted_by == session['username'] %}
+                        <form method="POST" action="{{ url_for('mark_fulfilled', item_id=item.id) }}">
+                            <button type="submit" class="btn btn-secondary">✓ Mark as Fulfilled</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <p class="fulfilled-msg">This request has been fulfilled. Thank you to all who helped!</p>
+                {% endif %}
+            </div>
+        </article>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash">
+                {% for m in messages %}
+                    <li>{{ m }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
